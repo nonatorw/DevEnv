@@ -142,11 +142,15 @@ fi
 log_section "4. Applying dotfiles via chezmoi"
 
 if command -v chezmoi &> /dev/null; then
-    echo "Running: chezmoi init --apply https://github.com/nonatorw/chezmoi-dotfiles"
-    if chezmoi init --apply https://github.com/nonatorw/chezmoi-dotfiles; then
-        log_info "Dotfiles applied successfully"
+    if [ -z "${CHEZMOI_REPO:-}" ]; then
+        log_warning "CHEZMOI_REPO is not set. Skipping dotfiles."
     else
-        log_warning "chezmoi apply failed (network/auth/repo issue). Continuing setup."
+        log_info "Running: chezmoi init --apply ${CHEZMOI_REPO}"
+        if chezmoi init --apply "${CHEZMOI_REPO}"; then
+            log_info "Dotfiles applied successfully"
+        else
+            log_warning "chezmoi apply failed (network/auth/repo issue). Continuing setup."
+        fi
     fi
 else
     log_warning "chezmoi not found. Dotfiles were NOT applied."

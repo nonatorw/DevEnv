@@ -391,7 +391,9 @@
   "remoteEnv": {
     "JAVA_HOME": "/home/ubuntu/Dev/tools/java/sdkman/candidates/java/current",
     "MAVEN_HOME": "/home/ubuntu/Dev/tools/java/sdkman/candidates/maven/current",
-    "GRADLE_HOME": "/home/ubuntu/Dev/tools/java/sdkman/candidates/gradle/current"
+    "GRADLE_HOME": "/home/ubuntu/Dev/tools/java/sdkman/candidates/gradle/current",
+    // URL of the chezmoi dotfiles repository — override to use a different dotfiles repo
+    "CHEZMOI_REPO": "https://github.com/nonatorw/chezmoi-dotfiles"
   },
 
   // ==============================================================================
