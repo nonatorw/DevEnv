@@ -28,6 +28,7 @@
   // Uses named Docker volumes for complete persistence between rebuilds
   "mounts": [
     // Volume for the entire ~/Dev directory (persists everything)
+    // NOTE: target path uses hardcoded /home/ubuntu — update if USERNAME build arg changes
     "source=DevEnv-dev-home,target=/home/ubuntu/Dev,type=volume",
     // Custom scripts (temporary bind mount for installation)
     "source=${localWorkspaceFolder}/install/script-files,target=/tmp/script-files,type=bind,readonly",
@@ -41,6 +42,7 @@
   // WORKSPACE CONFIGURATION
   // ==============================================================================
   // Defines where the code will be mounted inside the container
+  // NOTE: paths use hardcoded /home/ubuntu — update if USERNAME build arg changes
   "workspaceMount": "source=${localWorkspaceFolder},target=/home/ubuntu/Dev/repos/DevEnv,type=bind,consistency=cached",
   "workspaceFolder": "/home/ubuntu/Dev/repos/DevEnv",
 
@@ -344,7 +346,7 @@
 
         // Specific settings for Remote Container
         "dev.containers.mountWaylandSocket": true,
-        "java.jdt.ls.java.home": "/home/ubuntu/Dev/tools/java/sdkman/candidates/java/current",
+        "java.jdt.ls.java.home": "${containerEnv:HOME}/Dev/tools/java/sdkman/candidates/java/current",
         "terminal.integrated.defaultProfile.linux": "zsh",
         "terminal.integrated.fontFamily": "MesloLGS Nerd Font Mono"
       }
@@ -389,9 +391,9 @@
   // ==============================================================================
   // Container environment variables
   "remoteEnv": {
-    "JAVA_HOME": "/home/ubuntu/Dev/tools/java/sdkman/candidates/java/current",
-    "MAVEN_HOME": "/home/ubuntu/Dev/tools/java/sdkman/candidates/maven/current",
-    "GRADLE_HOME": "/home/ubuntu/Dev/tools/java/sdkman/candidates/gradle/current",
+    "JAVA_HOME": "${containerEnv:HOME}/Dev/tools/java/sdkman/candidates/java/current",
+    "MAVEN_HOME": "${containerEnv:HOME}/Dev/tools/java/sdkman/candidates/maven/current",
+    "GRADLE_HOME": "${containerEnv:HOME}/Dev/tools/java/sdkman/candidates/gradle/current",
     // URL of the chezmoi dotfiles repository — override to use a different dotfiles repo
     "CHEZMOI_REPO": "https://github.com/nonatorw/chezmoi-dotfiles"
   },
