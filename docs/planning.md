@@ -79,7 +79,7 @@ Changes started but not yet committed:
 | DT-08 | **C2**    | `Dockerfile`          | `pyenv` cloned without `--depth=1` — only exception to the convention; increases image size unnecessarily                                   | Done   |
 | DT-09 | **C2**    | `Dockerfile`          | Two `.m2` directories created (`~/.m2` and `~/Dev/.m2`) — only `~/Dev/.m2` should be used, as mentioned in `settings.xml`                   | Done   |
 | DT-12 | **C2**    | `devcontainer.json`   | `redhat.telemetry.enabled: true` — telemetry enabled by default without explicit consent                                                    | Done   |
-| DT-15 | **C2**    | `post-create.sh`      | `set -eo pipefail` missing `-u` flag — unset variables do not cause errors; `init-environment.sh` already uses `-euo pipefail` correctly    | Open   |
+| DT-15 | **C2**    | `post-create.sh`      | `set -eo pipefail` missing `-u` flag — unset variables do not cause errors; `init-environment.sh` already uses `-euo pipefail` correctly    | Done   |
 | DT-21 | **C2**    | `init-environment.sh` | `pip upgrade` may target the system Python instead of PyEnv's managed version                                                               | Open   |
 | DT-07 | **C2**    | `README.md`           | Directory structure section references deleted files (`.zshrc`, `.p10k.zsh`, `aliases.sh`, etc.)                                            | Done   |
 | DT-24 | **C2**    | `README.md`           | `<repository-url>` placeholder never replaced — clone instructions do not work                                                              | Done   |

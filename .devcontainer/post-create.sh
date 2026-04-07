@@ -10,7 +10,7 @@
 # installed in the Dockerfile.
 # ==============================================================================
 
-set -eo pipefail
+set -euo pipefail
 
 SDKMAN_DIR="$HOME/Dev/tools/java/sdkman"
 NVM_DIR="$HOME/Dev/tools/node/nvm"
