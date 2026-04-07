@@ -274,7 +274,7 @@
         "problems.sortOrder": "severity",
         "problems.visibility": true,
 
-        "redhat.telemetry.enabled": true,
+        "redhat.telemetry.enabled": false,
         "remote.autoForwardPortsSource": "hybrid",
 
         "security.workspace.trust.untrustedFiles": "open",
@@ -356,8 +356,8 @@
   // ==============================================================================
   // Features are pre-configured packages that add tools
   "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker": {
-      "version": "latest",
+    // Pin to major version to avoid breaking changes; update to exact version when known
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
       "moby": true
     }
   },
