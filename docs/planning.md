@@ -67,8 +67,8 @@ Changes started but not yet committed:
 | DT-05 | **C0**    | `Dockerfile`         | Font Meslo requires a manual file — build fails for any new user; replace `COPY` with `curl` download from GitHub Releases                                             | Done   |
 | DT-02 | **C1**    | `post-create.sh`     | chezmoi repository URL hardcoded — blocks any other user; parametrize via `CHEZMOI_REPO` env var in `devcontainer.json`                                                | Done   |
 | DT-06 | **C1**    | `devcontainer.json`  | `--userns=keep-id` active with contradictory comment — comment should be improved, and documentation should mention when someone is using Docker                       | Done   |
-| DT-22 | **C1**    | `README.md`          | Wrong Java version stated ("8 and 11" — actual is 25)                                                                                                                  | Open   |
-| DT-23 | **C1**    | `README.md`          | Wrong customization instructions ("uncomment lines" — actual mechanism is env vars)                                                                                    | Open   |
+| DT-22 | **C1**    | `README.md`          | Wrong Java version stated ("8 and 11" — actual is 25)                                                                                                                  | Done   |
+| DT-23 | **C1**    | `README.md`          | Wrong customization instructions ("uncomment lines" — actual mechanism is env vars)                                                                                    | Done   |
 
 ### P2 — Fix Soon
 
@@ -81,8 +81,8 @@ Changes started but not yet committed:
 | DT-12 | **C2**    | `devcontainer.json`   | `redhat.telemetry.enabled: true` — telemetry enabled by default without explicit consent                                                    | Open   |
 | DT-15 | **C2**    | `post-create.sh`      | `set -eo pipefail` missing `-u` flag — unset variables do not cause errors; `init-environment.sh` already uses `-euo pipefail` correctly    | Open   |
 | DT-21 | **C2**    | `init-environment.sh` | `pip upgrade` may target the system Python instead of PyEnv's managed version                                                               | Open   |
-| DT-07 | **C2**    | `README.md`           | Directory structure section references deleted files (`.zshrc`, `.p10k.zsh`, `aliases.sh`, etc.)                                            | Open   |
-| DT-24 | **C2**    | `README.md`           | `<repository-url>` placeholder never replaced — clone instructions do not work                                                              | Open   |
+| DT-07 | **C2**    | `README.md`           | Directory structure section references deleted files (`.zshrc`, `.p10k.zsh`, `aliases.sh`, etc.)                                            | Done   |
+| DT-24 | **C2**    | `README.md`           | `<repository-url>` placeholder never replaced — clone instructions do not work                                                              | Done   |
 
 ### P3 — Fix Later
 
