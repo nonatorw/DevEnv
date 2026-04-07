@@ -1,0 +1,17 @@
+# Normalize to LF in the repository; checkout respects core.autocrlf (CRLF on Windows)
+* text=auto
+
+# Shell scripts — always LF
+*.sh text eol=lf
+
+# Explicitly binary — no line ending conversion
+*.zip binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
