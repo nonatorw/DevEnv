@@ -76,8 +76,8 @@ Changes started but not yet committed:
 | ----- | --------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
 | DT-04 | **C1**    | `devcontainer.json`   | `/home/ubuntu/` hardcoded in `mounts`, `workspaceMount`, `workspaceFolder`, and `remoteEnv` — breaks if `USERNAME` build arg changes        | Open   |
 | DT-11 | **C1**    | `devcontainer.json`   | `docker-in-docker` feature uses `"version": "latest"` — violates pinned version convention                                                  | Done   |
-| DT-08 | **C2**    | `Dockerfile`          | `pyenv` cloned without `--depth=1` — only exception to the convention; increases image size unnecessarily - this should be validated        | Open   |
-| DT-09 | **C2**    | `Dockerfile`          | Two `.m2` directories created (`~/.m2` and `~/Dev/.m2`) — only `~/Dev/.m2` should be used, as mentioned in `settings.xml`                   | Open   |
+| DT-08 | **C2**    | `Dockerfile`          | `pyenv` cloned without `--depth=1` — only exception to the convention; increases image size unnecessarily                                   | Done   |
+| DT-09 | **C2**    | `Dockerfile`          | Two `.m2` directories created (`~/.m2` and `~/Dev/.m2`) — only `~/Dev/.m2` should be used, as mentioned in `settings.xml`                   | Done   |
 | DT-12 | **C2**    | `devcontainer.json`   | `redhat.telemetry.enabled: true` — telemetry enabled by default without explicit consent                                                    | Done   |
 | DT-15 | **C2**    | `post-create.sh`      | `set -eo pipefail` missing `-u` flag — unset variables do not cause errors; `init-environment.sh` already uses `-euo pipefail` correctly    | Open   |
 | DT-21 | **C2**    | `init-environment.sh` | `pip upgrade` may target the system Python instead of PyEnv's managed version                                                               | Open   |

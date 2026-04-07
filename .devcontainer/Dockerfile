@@ -116,14 +116,15 @@ WORKDIR $HOME
 # Create directory structure
 # NOTE: ~/Dev will be mounted as a Docker volume (persists between rebuilds)
 # Create only the parent directories for tools - tool-specific directories are created by installers
-RUN mkdir -p ${HOME}/.local/bin     && \
-    mkdir -p ${HOME}/.ssh           && \
-    mkdir -p ${HOME}/.m2            && \
-    mkdir -p ${HOME}/Dev/.m2        && \
-    mkdir -p ${HOME}/Dev/repos      && \
-    mkdir -p ${HOME}/Dev/tools/java && \
-    mkdir -p ${HOME}/Dev/tools/node && \
+RUN mkdir -p ${HOME}/.local/bin      && \
+    mkdir -p ${HOME}/.ssh            && \
+    mkdir -p ${HOME}/Dev/.m2         && \
+    mkdir -p ${HOME}/Dev/repos       && \
+    mkdir -p ${HOME}/Dev/tools/java  && \
+    mkdir -p ${HOME}/Dev/tools/node  && \
     mkdir -p ${HOME}/Dev/tools/python
+# NOTE: ~/.m2 is intentionally omitted — Maven creates it automatically.
+# ~/Dev/.m2 is pre-created because it lives on the named volume and persists between rebuilds.
 
 # The Docker volume 'DevEnv-dev-home' will be mounted at ~/Dev
 # This ensures EVERYTHING in ~/Dev persists between rebuilds
@@ -153,7 +154,7 @@ RUN curl -sL "https://get.sdkman.io" -o /tmp/sdkman-install.sh  && \
 # Install PyEnv (Python version manager)
 # NOTE: Specific Python versions must be installed via scripts
 RUN GIT_CONFIG_NOSYSTEM=1 HOME=/tmp \
-    git clone https://github.com/pyenv/pyenv.git ${PYENV_ROOT}  && \
+    git clone --depth=1 https://github.com/pyenv/pyenv.git ${PYENV_ROOT}  && \
     cd ${PYENV_ROOT}                                            && \
     src/configure                                               && \
     make -C src 2>/dev/null
