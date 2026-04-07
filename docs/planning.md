@@ -64,7 +64,7 @@ Changes started but not yet committed:
 
 | ID    | Criticity | File                 | Description                                                                                                                                                            | Status |
 | ----- | --------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| DT-05 | **C0**    | `Dockerfile`         | Font Meslo requires a manual file — build fails for any new user; replace `COPY` with `curl` download from GitHub Releases                                             | Open   |
+| DT-05 | **C0**    | `Dockerfile`         | Font Meslo requires a manual file — build fails for any new user; replace `COPY` with `curl` download from GitHub Releases                                             | Done   |
 | DT-02 | **C1**    | `post-create.sh`     | chezmoi repository URL hardcoded — blocks any other user; parametrize via `CHEZMOI_REPO` env var in `devcontainer.json`                                                | Open   |
 | DT-06 | **C1**    | `devcontainer.json`  | `--userns=keep-id` active with contradictory comment — comment should be improved, and documentation should mention when someone is using Docker                       | Open   |
 | DT-22 | **C1**    | `README.md`          | Wrong Java version stated ("8 and 11" — actual is 25)                                                                                                                  | Open   |

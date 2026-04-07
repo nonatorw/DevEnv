@@ -131,15 +131,12 @@ RUN mkdir -p ${HOME}/.local/bin     && \
 # ==============================================================================
 # STEP 4: Font Installation for Powerlevel10k
 # ==============================================================================
-# Create font directory and copy Meslo fonts
-RUN mkdir -p ${HOME}/temp
-COPY --chown=${USERNAME}:${USERNAME} install/fonts/Meslo.zip ${HOME}/temp
-
-# Unzip and install fonts
-RUN mkdir -p ${HOME}/.local/share/fonts/meslo                       && \
-    unzip -q ${HOME}/temp/Meslo.zip -d ${HOME}/.local/share/fonts/  && \
-    fc-cache -f -v                                                  && \
-    rm -rf ${HOME}/temp
+RUN mkdir -p ${HOME}/.local/share/fonts/meslo                                              && \
+    curl -sL "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/Meslo.zip" \
+         -o /tmp/Meslo.zip                                                                 && \
+    unzip -q /tmp/Meslo.zip -d ${HOME}/.local/share/fonts/                                && \
+    fc-cache -f -v                                                                         && \
+    rm -f /tmp/Meslo.zip
 
 # ==============================================================================
 # STEP 5: Install SDK Managers
