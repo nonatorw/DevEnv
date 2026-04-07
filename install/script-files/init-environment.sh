@@ -68,10 +68,12 @@ fi
 # ==============================================================================
 echo "Additional packages"
 
-if command -v pip >/dev/null 2>&1; then
+if command -v pyenv >/dev/null 2>&1 && \
+   [ "$(pyenv version-name 2>/dev/null)" != "system" ] && \
+   [ -n "$(pyenv version-name 2>/dev/null)" ]; then
 	python3 -m pip install --upgrade pip
 else
-	echo "pip not available, skipping pip upgrade"
+	echo "Skipping pip upgrade — no PyEnv-managed Python active"
 fi
 
 # Example Node.js globals:
