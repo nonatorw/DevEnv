@@ -47,12 +47,12 @@
   // ==============================================================================
   // PODMAN CONFIGURATION
   // ==============================================================================
-  // Required to correctly map user permissions in Podman (Rootless)
+  // NOTE: "--userns=keep-id" is required for Podman rootless to map host UID into the container.
+  // It is NOT supported by standard Docker — remove or comment it out if using Docker.
   "runArgs": [
     "--hostname=DevEnv",
     "--privileged",
-    // Remove the line below
-    "--userns=keep-id" // UNCOMMENT THIS LINE IF USING PODMAN (Rootless)
+    "--userns=keep-id"
   ],
 
   // ==============================================================================
