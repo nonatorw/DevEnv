@@ -1,0 +1,408 @@
+// ==============================================================================
+// DevContainer Configuration - DevEnv Project
+// ==============================================================================
+// This file configures the containerized development environment.
+// For more options: https://containers.dev/implementors/json_reference
+{
+  "name": "DevEnv Development Environment",
+
+  // ==============================================================================
+  // BUILD CONFIGURATION
+  // ==============================================================================
+  // Uses a custom Dockerfile instead of a pre-built image
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "..",
+
+    "args": {
+      // Customize with your username if necessary
+      "USERNAME": "ubuntu",
+      "USER_UID": "1000",
+      "USER_GID": "1000"
+    }
+  },
+
+  // ==============================================================================
+  // MOUNTS - Volume Mounts
+  // ==============================================================================
+  // Uses named Docker volumes for complete persistence between rebuilds
+  "mounts": [
+    // Volume for the entire ~/Dev directory (persists everything)
+    "source=DevEnv-dev-home,target=/home/ubuntu/Dev,type=volume",
+    // Custom scripts (temporary bind mount for installation)
+    "source=${localWorkspaceFolder}/install/script-files,target=/tmp/script-files,type=bind,readonly",
+    // SSH files (temporary bind mount for installation)
+    "source=${localWorkspaceFolder}/install/ssh-files,target=/tmp/ssh-files,type=bind,readonly",
+    // Tools (Payara, etc - temporary bind mount for installation)
+    "source=${localWorkspaceFolder}/install/tools,target=/tmp/tools,type=bind,readonly"
+  ],
+
+  // ==============================================================================
+  // WORKSPACE CONFIGURATION
+  // ==============================================================================
+  // Defines where the code will be mounted inside the container
+  "workspaceMount": "source=${localWorkspaceFolder},target=/home/ubuntu/Dev/repos/DevEnv,type=bind,consistency=cached",
+  "workspaceFolder": "/home/ubuntu/Dev/repos/DevEnv",
+
+  // ==============================================================================
+  // PODMAN CONFIGURATION
+  // ==============================================================================
+  // Required to correctly map user permissions in Podman (Rootless)
+  "runArgs": [
+    "--hostname=DevEnv",
+    "--privileged",
+    // Remove the line below
+    "--userns=keep-id" // UNCOMMENT THIS LINE IF USING PODMAN (Rootless)
+  ],
+
+  // ==============================================================================
+  // POST-CREATE COMMANDS
+  // ==============================================================================
+  // Commands executed after container creation
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+
+  // ==============================================================================
+  // IDE CUSTOMIZATIONS
+  // ==============================================================================
+  "customizations": {
+    // IntelliJ IDEA specific settings
+    "jetbrains": {
+      "backend": "IntelliJ",
+
+      "settings": {
+        "com.intellij:app:BuiltInServerOptions.builtInServerPort": 63236,
+        "com.intellij:app:DateTimeFormatter.dateFormatPattern": "dd MM yyyy",
+        "com.intellij:app:DateTimeFormatter.overrideSystemDateFormat": true,
+        "com.intellij:app:DateTimeFormatter.prettyFormattingAllowed": false,
+        "com.intellij:app:HttpConfigurable.use_proxy_pac": true,
+        "com.intellij:app:Vcs-Log-App-Settings.show_changes_from_parents": true,
+        "com.intellij:app:VcsApplicationSettings.patch_storage_location": "C:/Dev/repos",
+        "com.intellij:app:XmlEditorOptions.showCssInlineColorPreview": true,
+      },
+
+      "plugins": [
+
+        // Useful Java plugin IDs
+        // "com.intellij.java" comes by default
+      ]
+    },
+
+    // VS Code settings (if used)
+    "vscode": {
+      "extensions": [
+        "42crunch.vscode-openapi",
+        "angulardoc.angulardoc-vscode",
+        "anthropic.claude-code",
+        "atommaterial.a-file-icon-vscode",
+        "davidanson.vscode-markdownlint",
+        "docker.docker",
+        "eamodio.gitlens",
+        "editorconfig.editorconfig",
+        "esbenp.prettier-vscode",
+        "firefox-devtools.vscode-firefox-debug",
+        "foxundermoon.shell-format",
+        "github.copilot-chat",
+        "github.github-vscode-theme",
+        "github.remotehub",
+        "github.vscode-github-actions",
+        "github.vscode-pull-request-github",
+        "google.gemini-cli-vscode-ide-companion",
+        "google.geminicodeassist",
+        "hashicorp.terraform",
+        "humao.rest-client",
+        "mads-hartmann.bash-ide-vscode",
+        "mechatroner.rainbow-csv",
+        "microprofile-community.mp-rest-client-generator-vscode-ext",
+        "microprofile-community.mp-starter-vscode-ext",
+        "microprofile-community.vscode-microprofile-pack",
+        "ms-azuretools.vscode-containers",
+        "ms-ceintl.vscode-language-pack-pt-br",
+        "ms-kubernetes-tools.vscode-kubernetes-tools",
+        "ms-python.black-formatter",
+        "ms-python.debugpy",
+        "ms-python.isort",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.vscode-python-envs",
+        "ms-toolsai.jupyter-keymap",
+        "ms-toolsai.jupyter-renderers",
+        "ms-toolsai.jupyter",
+        "ms-toolsai.vscode-jupyter-cell-tags",
+        "ms-toolsai.vscode-jupyter-slideshow",
+        "ms-vscode.hexeditor",
+        "ms-vscode.powershell",
+        "ms-vscode.remote-explorer",
+        "ms-vscode.remote-repositories",
+        "ms-vscode.test-adapter-converter",
+        "ms-vscode.wordcount",
+        "oracle.sql-developer",
+        "redhat.ansible",
+        "redhat.fabric8-analytics",
+        "redhat.java",
+        "redhat.vscode-microprofile",
+        "redhat.vscode-xml",
+        "redhat.vscode-yaml",
+        "shengchen.vscode-checkstyle",
+        "sonarsource.sonarlint-vscode",
+        "tomoki1207.pdf",
+        "vmware.vscode-boot-dev-pack",
+        "vmware.vscode-spring-boot",
+        "vscjava.vscode-gradle",
+        "vscjava.vscode-java-debug",
+        "vscjava.vscode-java-dependency",
+        "vscjava.vscode-java-pack",
+        "vscjava.vscode-java-test",
+        "vscjava.vscode-java-upgrade",
+        "vscjava.vscode-lombok",
+        "vscjava.vscode-maven",
+        "vscjava.vscode-spring-boot-dashboard",
+        "vscjava.vscode-spring-initializr",
+        "vscode-icons-team.vscode-icons",
+        "zhuangtongfa.material-theme"
+      ],
+
+      "settings": {
+        "diffEditor.codeLens": true,
+        "diffEditor.experimental.showMoves": true,
+        "diffEditor.ignoreTrimWhitespace": true,
+        "diffEditor.maxComputationTime": 0,
+        "diffEditor.renderSideBySide": true,
+
+        "editor.autoClosingBrackets": "always",
+        "editor.autoClosingComments": "always",
+        "editor.autoClosingQuotes": "always",
+        "editor.autoIndent": "advanced",
+        "editor.autoSurround": "languageDefined",
+        "editor.bracketPairColorization.enabled": true,
+        "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
+
+        "editor.codeActionsOnSave": {
+          "source.fixAll": "explicit",
+          "source.organizeImports": "explicit"
+        },
+
+        "editor.codeLens": true,
+        "editor.comments.ignoreEmptyLines": true,
+        "editor.comments.insertSpace": true,
+        "editor.detectIndentation": false,
+        "editor.fontFamily": "MesloLGS Nerd Font Mono, Fira Code, Consolas, 'Courier New', monospace",
+        "editor.fontLigatures": true,
+        "editor.fontSize": 12,
+        "editor.formatOnPaste": false,
+        "editor.formatOnSave": false,
+        "editor.guides.bracketPairs": "active",
+        "editor.insertSpaces": true,
+        "editor.largeFileOptimizations": false,
+        "editor.minimap.enabled": true,
+        "editor.minimap.maxColumn": 120,
+        "editor.minimap.renderCharacters": false,
+        "editor.multiCursorModifier": "ctrlCmd",
+
+        "editor.quickSuggestions": {
+          "other": "on",
+          "comments": "on",
+          "strings": "on"
+        },
+
+        "editor.renderWhitespace": "none",
+
+        "editor.rulers": [
+          79,
+          120
+        ],
+
+        "editor.semanticHighlighting.enabled": true,
+        "editor.suggest.showSnippets": true,
+        "editor.tabSize": 2,
+        "editor.trimAutoWhitespace": true,
+
+        "explorer.compactFolders": false,
+        "explorer.confirmDelete": false,
+        "explorer.fileNesting.enabled": true,
+        "explorer.sortOrder": "type",
+
+        "files.associations": {
+          "*.sh": "shellscript",
+          "*.zsh": "shellscript",
+          "*.fish": "shellscript",
+          "*.env": "dotenv",
+          "*.md": "markdown",
+          "*.jsonc": "json",
+        },
+
+        "files.defaultLanguage": "",
+        "files.insertFinalNewline": true,
+        "files.trimFinalNewlines": true,
+        "files.trimTrailingWhitespace": true,
+
+        "git.autofetch": true,
+        "git.confirmSync": false,
+        "git.enableSmartCommit": true,
+        "git.openRepositoryInParentFolders": "never",
+
+        "http.systemCertificatesNode": true,
+
+        "java.help.collectErrorLog": true,
+
+        "markdown.preview.breaks": true,
+        "markdown.preview.linkify": true,
+        "markdown.preview.typographer": true,
+        "microprofile.alwaysShowOverview": false,
+
+        "powershell.codeFormatting.addWhitespaceAroundPipe": true,
+        "powershell.codeFormatting.alignPropertyValuePairs": true,
+        "powershell.codeFormatting.ignoreOneLineBlock": true,
+        "powershell.codeFormatting.newLineAfterCloseBrace": true,
+        "powershell.codeFormatting.newLineAfterOpenBrace": true,
+        "powershell.codeFormatting.openBraceOnSameLine": true,
+        "powershell.codeFormatting.preset": "OTBS",
+        "powershell.codeFormatting.trimWhitespaceAroundPipe": true,
+        "powershell.codeFormatting.useConstantStrings": true,
+        "powershell.codeFormatting.useCorrectCasing": true,
+        "powershell.codeFormatting.whitespaceAfterSeparator": true,
+        "powershell.codeFormatting.whitespaceAroundOperator": true,
+        "powershell.codeFormatting.whitespaceBeforeOpenBrace": true,
+        "powershell.codeFormatting.whitespaceBeforeOpenParen": true,
+        "powershell.developer.editorServicesLogLevel": "Warning",
+        "powershell.helpCompletion": "BlockComment",
+        "powershell.integratedConsole.showOnStartup": false,
+        "powershell.pester.codeLens": true,
+        "powershell.pester.outputVerbosity": "Detailed",
+        "powershell.pester.useLegacyCodeLens": false,
+        "problems.autoReveal": true,
+        "problems.decorations.enabled": true,
+        "problems.sortOrder": "severity",
+        "problems.visibility": true,
+
+        "redhat.telemetry.enabled": true,
+        "remote.autoForwardPortsSource": "hybrid",
+
+        "security.workspace.trust.untrustedFiles": "open",
+        "sonarlint.automaticAnalysis": false,
+        "sonarlint.focusOnNewCode": true,
+        "sqldeveloper.sqlHistory.historyLimit": 500,
+
+        "vscode-edge-devtools.webhint": false,
+
+        "workbench.iconTheme": "a-file-icon-vscode",
+        "workbench.startupEditor": "none",
+
+        "[css]": {
+          "editor.defaultFormatter": "vscode.css-language-features"
+        },
+
+        "[dockerfile]": {
+          "editor.defaultFormatter": "ms-azuretools.vscode-containers"
+        },
+
+        "[dockercompose, github-actions-workflow, yaml]": {
+          "editor.insertSpaces": true,
+          "editor.tabSize": 2,
+          "editor.autoIndent": "advanced",
+          "editor.quickSuggestions": {
+            "other": true,
+            "comments": false,
+            "strings": true
+          },
+          "editor.defaultFormatter": "redhat.vscode-yaml"
+        },
+
+        "[html]": {
+          "editor.defaultFormatter": "vscode.html-language-features"
+        },
+
+        "[java]": {
+          "editor.defaultFormatter": "redhat.java"
+        },
+
+        "[json, jsonc]": {
+          "editor.defaultFormatter": "vscode.json-language-features"
+        },
+
+        "[markdown]": {
+          "editor.defaultFormatter": "vscode.markdown-language-features"
+        },
+
+        "[oraclesql]": {
+          "editor.suggest.showSnippets": true,
+          "editor.formatOnPaste": false,
+          "editor.formatOnSave": false,
+          "editor.quickSuggestions": {
+            "comments": "on",
+            "strings": "on",
+            "other": "on"
+          },
+          "editor.defaultFormatter": "Oracle.sql-developer"
+        },
+
+        "[shellscript]": {
+          "files.eol": "\n",
+          "editor.defaultColorDecorators": "never",
+          "editor.tabSize": 2,
+          "editor.defaultFormatter": "mads-hartmann.bash-ide-vscode"
+        },
+
+        // Specific settings for Remote Container
+        "dev.containers.mountWaylandSocket": true,
+        "java.jdt.ls.java.home": "/home/ubuntu/Dev/tools/java/sdkman/candidates/java/current",
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "terminal.integrated.fontFamily": "MesloLGS Nerd Font Mono"
+      }
+    }
+  },
+
+  // ==============================================================================
+  // FEATURES - Additional Functionalities
+  // ==============================================================================
+  // Features are pre-configured packages that add tools
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker": {
+      "version": "latest",
+      "moby": true
+    }
+  },
+
+  // ==============================================================================
+  // PORTS - Port Exposure
+  // ==============================================================================
+  // Ports that the container will expose
+  "forwardPorts": [
+    8080,
+    9009,
+    1521
+  ],
+
+  // Friendly labels for ports
+  "portsAttributes": {
+    "8080": {
+      "label": "Application Server",
+      "onAutoForward": "notify"
+    },
+    "9009": {
+      "label": "Java Debug Port",
+      "onAutoForward": "silent"
+    }
+  },
+
+  // ==============================================================================
+  // ENVIRONMENT VARIABLES
+  // ==============================================================================
+  // Container environment variables
+  "remoteEnv": {
+    "JAVA_HOME": "/home/ubuntu/Dev/tools/java/sdkman/candidates/java/current",
+    "MAVEN_HOME": "/home/ubuntu/Dev/tools/java/sdkman/candidates/maven/current",
+    "GRADLE_HOME": "/home/ubuntu/Dev/tools/java/sdkman/candidates/gradle/current"
+  },
+
+  // ==============================================================================
+  // USER CONFIGURATION
+  // ==============================================================================
+  // User to be used inside the container
+  "remoteUser": "ubuntu",
+
+  // ==============================================================================
+  // LIFECYCLE HOOKS
+  // ==============================================================================
+  // Command executed whenever the container starts
+  "postStartCommand": "echo '🚀 DevEnv Development Environment Ready!'"
+}

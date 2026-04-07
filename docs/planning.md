@@ -1,0 +1,120 @@
+# Planning — DevEnv
+
+> Updated: 2026-04-07
+> Active branch: `feature/MAPP-DevContainer`
+
+---
+
+## Criticity Scale
+
+| Level  | Definition                                                                           |
+| ------ | ------------------------------------------------------------------------------------ |
+| **C0** | Breaks the build / direct security risk / core functionality completely inoperative  |
+| **C1** | Breaks expected behavior / blocks other users / reproducibility compromised          |
+| **C2** | Potential silent bug / violation of a relevant principle / inconsistent data         |
+| **C3** | Convention violation / misleading output / cosmetic with comprehension impact        |
+| **C4** | Negligible — no functional impact, purely aesthetic                                  |
+
+## Item Status
+
+| Status          | Meaning                                                                              |
+| --------------- | ------------------------------------------------------------------------------------ |
+| `Open`          | Identified, not yet started                                                          |
+| `In Progress`   | Currently being worked on                                                            |
+| `Done`          | Implemented and verified                                                             |
+| `Cancelled`     | Viability check failed — kept for traceability; includes justification in notes      |
+
+---
+
+## Current State
+
+The project is in active refinement. The core structure is implemented and functional. Pending changes on the current branch include improvements to `Dockerfile`, `devcontainer.json`, `post-create.sh`, `init-environment.sh`, and `README.md`, plus the completion of dotfile migration to chezmoi.
+
+### Completed
+
+- [x] Dev Container base structure (Dockerfile + devcontainer.json)
+- [x] Dual IDE support: VS Code and IntelliJ IDEA
+- [x] Java (SDKMan), Python (PyEnv + Poetry), and Node.js (NVM) installation
+- [x] Shell: Zsh + Oh-My-Zsh + Powerlevel10k + plugins
+- [x] Persistence via named Docker volume (`DevEnv-dev-home`)
+- [x] Read-only bind mounts for install and SSH files
+- [x] Opt-in feature flags for runtimes (`INSTALL_NODE_LTS`, `INSTALL_PYTHON_VERSION`)
+- [x] Graceful degradation in `post-create.sh`
+- [x] Rootless Podman support (`--userns=keep-id`)
+- [x] Dotfile migration to external chezmoi repository
+- [x] `.editorconfig` with per-file-type rules
+
+---
+
+## Work in Progress (current branch)
+
+Changes started but not yet committed:
+
+- [ ] Finalize adjustments to `Dockerfile`
+- [ ] Finalize adjustments to `devcontainer.json`
+- [ ] Finalize adjustments to `post-create.sh`
+- [ ] Finalize adjustments to `init-environment.sh`
+- [ ] Update `README.md` to reflect current project state
+
+---
+
+## Backlog
+
+### P1 — Fix Now
+
+| ID    | Criticity | File                 | Description                                                                                                                                                            | Status |
+| ----- | --------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| DT-05 | **C0**    | `Dockerfile`         | Font Meslo requires a manual file — build fails for any new user; replace `COPY` with `curl` download from GitHub Releases                                             | Open   |
+| DT-02 | **C1**    | `post-create.sh`     | chezmoi repository URL hardcoded — blocks any other user; parametrize via `CHEZMOI_REPO` env var in `devcontainer.json`                                                | Open   |
+| DT-06 | **C1**    | `devcontainer.json`  | `--userns=keep-id` active with contradictory comment — comment should be improved, and documentation should mention when someone is using Docker                       | Open   |
+| DT-22 | **C1**    | `README.md`          | Wrong Java version stated ("8 and 11" — actual is 25)                                                                                                                  | Open   |
+| DT-23 | **C1**    | `README.md`          | Wrong customization instructions ("uncomment lines" — actual mechanism is env vars)                                                                                    | Open   |
+
+### P2 — Fix Soon
+
+| ID    | Criticity | File                  | Description                                                                                                                                 | Status |
+| ----- | --------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| DT-04 | **C1**    | `devcontainer.json`   | `/home/ubuntu/` hardcoded in `mounts`, `workspaceMount`, `workspaceFolder`, and `remoteEnv` — breaks if `USERNAME` build arg changes        | Open   |
+| DT-11 | **C1**    | `devcontainer.json`   | `docker-in-docker` feature uses `"version": "latest"` — violates pinned version convention                                                  | Open   |
+| DT-08 | **C2**    | `Dockerfile`          | `pyenv` cloned without `--depth=1` — only exception to the convention; increases image size unnecessarily - this should be validated        | Open   |
+| DT-09 | **C2**    | `Dockerfile`          | Two `.m2` directories created (`~/.m2` and `~/Dev/.m2`) — only `~/Dev/.m2` should be used, as mentioned in `settings.xml`                   | Open   |
+| DT-12 | **C2**    | `devcontainer.json`   | `redhat.telemetry.enabled: true` — telemetry enabled by default without explicit consent                                                    | Open   |
+| DT-15 | **C2**    | `post-create.sh`      | `set -eo pipefail` missing `-u` flag — unset variables do not cause errors; `init-environment.sh` already uses `-euo pipefail` correctly    | Open   |
+| DT-21 | **C2**    | `init-environment.sh` | `pip upgrade` may target the system Python instead of PyEnv's managed version                                                               | Open   |
+| DT-07 | **C2**    | `README.md`           | Directory structure section references deleted files (`.zshrc`, `.p10k.zsh`, `aliases.sh`, etc.)                                            | Open   |
+| DT-24 | **C2**    | `README.md`           | `<repository-url>` placeholder never replaced — clone instructions do not work                                                              | Open   |
+
+### P3 — Fix Later
+
+| ID    | Criticity | File                  | Description                                                                                                                        | Status |
+| ----- | --------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| DT-10 | **C3**    | `Dockerfile`          | Duplicate step numbering — two "Step 3" comments (1Password block + directory structure)                                           | Open   |
+| DT-13 | **C3**    | `devcontainer.json`   | Port 1521 (Oracle DB) has no entry in `portsAttributes` — no label or forward behavior defined                                     | Open   |
+| DT-16 | **C3**    | `post-create.sh`      | 1Password CLI check always produces a warning — `op` is never installed; permanent noise that may mask real errors                 | Open   |
+| DT-17 | **C3**    | `post-create.sh`      | Setup summary always prints "1Password CLI" as installed — never true with current config                                          | Open   |
+| DT-18 | **C3**    | `post-create.sh`      | Welcome message references wrong path (`install/script-files/init-environment.sh`) — script lives at `~/.local/bin/`               | Open   |
+| DT-19 | **C3**    | `init-environment.sh` | Uses raw `echo` instead of `log_info` / `log_warning` functions — inconsistent output                                              | Open   |
+| DT-20 | **C3**    | `init-environment.sh` | Tab indentation — violates `.editorconfig` (`indent_style = space`, `indent_size = 2`)                                             | Open   |
+| DT-25 | **C3**    | `Dockerfile`          | No documented policy for updating pinned versions (Java, Maven, Gradle) — add comment stating who updates them and at what cadence | Open   |
+
+### P4 — Backlog
+
+| ID    | Criticity | File                | Description                                                                                                                                        | Status |
+| ----- | --------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| DT-01 | **C1**    | `devcontainer.json` | `--privileged` without capability restrictions — evaluate replacing with `--cap-add SYS_ADMIN` for Docker-in-Docker; mitigated by dev-only context | Open   |
+| DT-03 | **C4**    | `.editorconfig`     | `end_of_line = crlf` as default may produce spurious diffs when editing files inside the Linux container                                           | Open   |
+| —     | —         | `.github/`          | No CI/CD pipeline — add a GitHub Actions workflow to validate `docker build` on push                                                               | Open   |
+| —     | —         | `install/tools/`    | Payara has no install logic — add `INSTALL_PAYARA=true` opt-in flag to `init-environment.sh` following the existing pattern                        | Open   |
+
+---
+
+## References
+
+- [Architecture Analysis](architecture-analysis.md)
+- [Dev Container Spec](https://containers.dev/)
+- [SDKMan](https://sdkman.io/)
+- [PyEnv](https://github.com/pyenv/pyenv)
+- [Poetry](https://python-poetry.org/)
+- [NVM](https://github.com/nvm-sh/nvm)
+- [chezmoi](https://www.chezmoi.io/)
+- [chezmoi-dotfiles](https://github.com/nonatorw/chezmoi-dotfiles)
