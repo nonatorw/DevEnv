@@ -74,7 +74,7 @@ Changes started but not yet committed:
 
 | ID    | Criticity | File                  | Description                                                                                                                                 | Status |
 | ----- | --------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| DT-04 | **C1**    | `devcontainer.json`   | `/home/ubuntu/` hardcoded in `mounts`, `workspaceMount`, `workspaceFolder`, and `remoteEnv` — `remoteEnv` and VS Code settings fixed with `${containerEnv:HOME}`; `mounts`/`workspaceMount` cannot use container vars (evaluated before container starts) — documented with comments | Done   |
+| DT-04 | **C1**    | `devcontainer.json`   | `/home/ubuntu/` hardcoded — replaced with `${containerEnv:HOME}` in remoteEnv and VS Code settings; mount paths need manual update          | Done   |
 | DT-11 | **C1**    | `devcontainer.json`   | `docker-in-docker` feature uses `"version": "latest"` — violates pinned version convention                                                  | Done   |
 | DT-08 | **C2**    | `Dockerfile`          | `pyenv` cloned without `--depth=1` — only exception to the convention; increases image size unnecessarily                                   | Done   |
 | DT-09 | **C2**    | `Dockerfile`          | Two `.m2` directories created (`~/.m2` and `~/Dev/.m2`) — only `~/Dev/.m2` should be used, as mentioned in `settings.xml`                   | Done   |
