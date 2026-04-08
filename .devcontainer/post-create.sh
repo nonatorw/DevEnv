@@ -96,11 +96,9 @@ else
     log_warning "Poetry not found. Check the Dockerfile."
 fi
 
-# Verify 1Password CLI
+# Verify 1Password CLI (optional — only check if installed)
 if command -v op &> /dev/null; then
     log_info "1Password CLI: $(op --version)"
-else
-    log_warning "1Password CLI (op) not found. Check the Dockerfile."
 fi
 
 # Verify chezmoi
@@ -173,7 +171,7 @@ cat > "$HOME/.welcome" << 'EOF'
 ║                                                              ║
 ╚══════════════════════════════════════════════════════════════╝
 📦 Configure runtimes via:
-   install/script-files/init-environment.sh
+   ~/.local/bin/init-environment.sh
 
 EOF
 
@@ -191,7 +189,6 @@ echo "ℹ️  Installed in Dockerfile:"
 echo "   ✅ Java 25 + Maven + Gradle  (SDKMan)"
 echo "   ✅ NVM                        (Node.js manager)"
 echo "   ✅ PyEnv + Poetry             (Python managers)"
-echo "   ✅ 1Password CLI"
 echo "   ✅ chezmoi"
 echo "   ✅ Oh-My-Zsh + Powerlevel10k + plugins"
 echo ""
