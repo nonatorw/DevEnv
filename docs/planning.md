@@ -93,8 +93,8 @@ Changes started but not yet committed:
 | DT-16 | **C3**    | `post-create.sh`      | 1Password CLI check always produces a warning — `op` is never installed; permanent noise that may mask real errors                 | Done   |
 | DT-17 | **C3**    | `post-create.sh`      | Setup summary always prints "1Password CLI" as installed — never true with current config                                          | Done   |
 | DT-18 | **C3**    | `post-create.sh`      | Welcome message references wrong path (`install/script-files/init-environment.sh`) — script lives at `~/.local/bin/`               | Done   |
-| DT-19 | **C3**    | `init-environment.sh` | Uses raw `echo` instead of `log_info` / `log_warning` functions — inconsistent output                                              | Open   |
-| DT-20 | **C3**    | `init-environment.sh` | Tab indentation — violates `.editorconfig` (`indent_style = space`, `indent_size = 2`)                                             | Open   |
+| DT-19 | **C3**    | `init-environment.sh` | Uses raw `echo` instead of `log_info` / `log_warning` functions — inconsistent output                                              | Done   |
+| DT-20 | **C3**    | `init-environment.sh` | Tab indentation — violates `.editorconfig` (`indent_style = space`, `indent_size = 2`)                                             | Done   |
 | DT-25 | **C3**    | `Dockerfile`          | No documented policy for updating pinned versions (Java, Maven, Gradle) — add comment stating who updates them and at what cadence | Done   |
 
 ### P4 — Backlog
