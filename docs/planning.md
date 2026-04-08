@@ -99,12 +99,12 @@ Changes started but not yet committed:
 
 ### P4 — Backlog
 
-| ID    | Criticity | File                | Description                                                                                                                                        | Status |
-| ----- | --------- | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| DT-01 | **C1**    | `devcontainer.json` | `--privileged` without capability restrictions — evaluate replacing with `--cap-add SYS_ADMIN` for Docker-in-Docker; mitigated by dev-only context | Open   |
-| DT-03 | **C4**    | `.editorconfig`     | `end_of_line = crlf` as default may produce spurious diffs when editing files inside the Linux container                                           | Open   |
-| —     | —         | `.github/`          | No CI/CD pipeline — add a GitHub Actions workflow to validate `docker build` on push                                                               | Open   |
-| —     | —         | `install/tools/`    | Payara has no install logic — add `INSTALL_PAYARA=true` opt-in flag to `init-environment.sh` following the existing pattern                        | Open   |
+| ID    | Criticity | File                | Description                                                                                                                                                                         | Status    |
+| ----- | --------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| DT-01 | **C1**    | `devcontainer.json` | `--privileged` without capability restrictions — cancelled: `docker-in-docker` requires `--privileged`; `SYS_ADMIN` alone insufficient (dind also needs `NET_ADMIN`, `MKNOD`, etc.) | Cancelled |
+| DT-03 | **C4**    | `.editorconfig`     | `end_of_line = crlf` as default may produce spurious diffs when editing files inside the Linux container                                                                            | Done      |
+| —     | —         | `.github/`          | No CI/CD pipeline — add a GitHub Actions workflow to validate `docker build` on push                                                                                                | Done      |
+| —     | —         | `install/tools/`    | Payara has no install logic — add `INSTALL_PAYARA=true` opt-in flag to `init-environment.sh` following the existing pattern                                                         | Done      |
 
 ---
 
