@@ -28,41 +28,41 @@ ENV PATH="${HOME}/.local/bin:${POETRY_HOME}/bin:${PYENV_ROOT}/bin:${SDKMAN_DIR}/
 # ==============================================================================
 # STEP 1: System Update and Essential Packages
 # ==============================================================================
-RUN apt-get update && \
-    apt-get install -y \
-    build-essential \
-    ca-certificates \
-    curl \
-    eza \
-    locales \
-    fontconfig \
-    git \
-    gpg \
-    htop \
-    iputils-ping \
-    jq \
-    libbz2-dev \
-    libffi-dev \
-    libgtk-3-0 \
-    liblzma-dev \
-    libncurses5-dev \
-    libncursesw5-dev \
-    libreadline-dev \
-    libsqlite3-dev \
-    libssl-dev \
-    libxml2-dev \
-    libxmlsec1-dev \
-    libxtst6 \
-    libxxf86vm1 \
-    llvm \
-    nano \
-    bat \
-    net-tools \
-    python3 \
-    sudo \
-    tk-dev \
-    tree \
-    unzip \
+RUN apt-get update                                                         && \
+    apt-get install -y                                                        \
+    build-essential                                                           \
+    ca-certificates                                                           \
+    curl                                                                      \
+    eza                                                                       \
+    locales                                                                   \
+    fontconfig                                                                \
+    git                                                                       \
+    gpg                                                                       \
+    htop                                                                      \
+    iputils-ping                                                              \
+    jq                                                                        \
+    libbz2-dev                                                                \
+    libffi-dev                                                                \
+    libgtk-3-0                                                                \
+    liblzma-dev                                                               \
+    libncurses5-dev                                                           \
+    libncursesw5-dev                                                          \
+    libreadline-dev                                                           \
+    libsqlite3-dev                                                            \
+    libssl-dev                                                                \
+    libxml2-dev                                                               \
+    libxmlsec1-dev                                                            \
+    libxtst6                                                                  \
+    libxxf86vm1                                                               \
+    llvm                                                                      \
+    nano                                                                      \
+    bat                                                                       \
+    net-tools                                                                 \
+    python3                                                                   \
+    sudo                                                                      \
+    tk-dev                                                                    \
+    tree                                                                      \
+    unzip                                                                       \
     vim \
     wget \
     xz-utils \
@@ -75,8 +75,8 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 # Generate locales to avoid encoding problems
-RUN echo "en_US.UTF-8 UTF-8" > /etc/locale.gen && \
-    echo "pt_BR.UTF-8 UTF-8" >> /etc/locale.gen && \
+RUN echo "en_US.UTF-8 UTF-8" > /etc/locale.gen                             && \
+    echo "pt_BR.UTF-8 UTF-8" >> /etc/locale.gen                            && \
     locale-gen
 ENV LANG=en_US.UTF-8
 ENV LC_ALL=en_US.UTF-8
@@ -91,12 +91,12 @@ RUN groupadd --gid $USER_GID $USERNAME || true
 RUN useradd --uid $USER_UID --gid $USER_GID -m -s /bin/zsh $USERNAME || true
 
 # Add user to sudo group
-RUN echo "$USERNAME ALL=(root) NOPASSWD:ALL" > /etc/sudoers.d/$USERNAME && \
-    chmod 0440 /etc/sudoers.d/$USERNAME && \
+RUN echo "$USERNAME ALL=(root) NOPASSWD:ALL" > /etc/sudoers.d/$USERNAME &&    \
+    chmod 0440 /etc/sudoers.d/$USERNAME &&                                    \
     usermod -aG sudo $USERNAME || true
 
 # ==============================================================================
-# 1Password CLI Installation
+# OPTIONAL: 1Password CLI — uncomment the block below to install
 # ==============================================================================
 #RUN curl -sS https://downloads.1password.com/linux/keys/1password.asc | \
 #    gpg --dearmor --output /usr/share/keyrings/1password-archive-keyring.gpg && \
@@ -116,12 +116,12 @@ WORKDIR $HOME
 # Create directory structure
 # NOTE: ~/Dev will be mounted as a Docker volume (persists between rebuilds)
 # Create only the parent directories for tools - tool-specific directories are created by installers
-RUN mkdir -p ${HOME}/.local/bin      && \
-    mkdir -p ${HOME}/.ssh            && \
-    mkdir -p ${HOME}/Dev/.m2         && \
-    mkdir -p ${HOME}/Dev/repos       && \
-    mkdir -p ${HOME}/Dev/tools/java  && \
-    mkdir -p ${HOME}/Dev/tools/node  && \
+RUN mkdir -p ${HOME}/.local/bin      &&                                       \
+    mkdir -p ${HOME}/.ssh            &&                                       \
+    mkdir -p ${HOME}/Dev/.m2         &&                                       \
+    mkdir -p ${HOME}/Dev/repos       &&                                       \
+    mkdir -p ${HOME}/Dev/tools/java  &&                                       \
+    mkdir -p ${HOME}/Dev/tools/node  &&                                       \
     mkdir -p ${HOME}/Dev/tools/python
 # NOTE: ~/.m2 is intentionally omitted — Maven creates it automatically.
 # ~/Dev/.m2 is pre-created because it lives on the named volume and persists between rebuilds.
@@ -132,11 +132,11 @@ RUN mkdir -p ${HOME}/.local/bin      && \
 # ==============================================================================
 # STEP 4: Font Installation for Powerlevel10k
 # ==============================================================================
-RUN mkdir -p ${HOME}/.local/share/fonts/meslo                                              && \
+RUN mkdir -p ${HOME}/.local/share/fonts/meslo                              && \
     curl -sL "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.4.0/Meslo.zip" \
-         -o /tmp/Meslo.zip                                                                 && \
-    unzip -q /tmp/Meslo.zip -d ${HOME}/.local/share/fonts/                                && \
-    fc-cache -f -v                                                                         && \
+         -o /tmp/Meslo.zip                                                 && \
+    unzip -q /tmp/Meslo.zip -d ${HOME}/.local/share/fonts/                 && \
+    fc-cache -f -v                                                         && \
     rm -f /tmp/Meslo.zip
 
 # ==============================================================================
@@ -146,34 +146,34 @@ RUN mkdir -p ${HOME}/.local/share/fonts/meslo                                   
 # Specific versions are configured via scripts in install/script-files/
 
 # Install SDKMan
-RUN curl -sL "https://get.sdkman.io" -o /tmp/sdkman-install.sh  && \
-    chmod +x /tmp/sdkman-install.sh                             && \
-    SDKMAN_DIR=${SDKMAN_DIR} bash /tmp/sdkman-install.sh        && \
+RUN curl -sL "https://get.sdkman.io" -o /tmp/sdkman-install.sh             && \
+    chmod +x /tmp/sdkman-install.sh                                        && \
+    SDKMAN_DIR=${SDKMAN_DIR} bash /tmp/sdkman-install.sh                   && \
     rm -f /tmp/sdkman-install.sh
 
 # Install PyEnv (Python version manager)
 # NOTE: Specific Python versions must be installed via scripts
-RUN GIT_CONFIG_NOSYSTEM=1 HOME=/tmp \
-    git clone --depth=1 https://github.com/pyenv/pyenv.git ${PYENV_ROOT}  && \
-    cd ${PYENV_ROOT}                                            && \
-    src/configure                                               && \
+RUN GIT_CONFIG_NOSYSTEM=1 HOME=/tmp                                           \
+    git clone --depth=1 https://github.com/pyenv/pyenv.git ${PYENV_ROOT}   && \
+    cd ${PYENV_ROOT}                                                       && \
+    src/configure                                                          && \
     make -C src 2>/dev/null
 
 # Install NVM (Node Version Manager)
 # NOTE: Specific Node.js versions must be installed via scripts
 RUN curl -sL \
-    "https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh" \
-    -o /tmp/nvm-install.sh                                        && \
-    mkdir -p "${NVM_DIR}"                                         && \
-    chmod +x /tmp/nvm-install.sh                                  && \
-    PROFILE=/dev/null NVM_DIR=${NVM_DIR} bash /tmp/nvm-install.sh && \
+    "https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh"         \
+    -o /tmp/nvm-install.sh                                                 && \
+    mkdir -p "${NVM_DIR}"                                                  && \
+    chmod +x /tmp/nvm-install.sh                                           && \
+    PROFILE=/dev/null NVM_DIR=${NVM_DIR} bash /tmp/nvm-install.sh          && \
     rm -f /tmp/nvm-install.sh
 
 # Install Poetry (Python dependency and packaging manager)
 RUN curl -sSL "https://install.python-poetry.org" \
-    -o /tmp/poetry-install.py                                     && \
-    POETRY_HOME=${POETRY_HOME} python3 /tmp/poetry-install.py     && \
-    rm -f /tmp/poetry-install.py                                  && \
+    -o /tmp/poetry-install.py                                              && \
+    POETRY_HOME=${POETRY_HOME} python3 /tmp/poetry-install.py              && \
+    rm -f /tmp/poetry-install.py                                           && \
     ${POETRY_HOME}/bin/poetry config virtualenvs.in-project true
 
 # Install chezmoi (dotfiles manager)
@@ -182,17 +182,14 @@ RUN curl -fsLS https://get.chezmoi.io | sh -s -- -b ${HOME}/.local/bin
 # ==============================================================================
 # STEP 6: Install Java and Maven versions via SDKMan
 # ==============================================================================
-# ⚠️ MOCKED VERSIONS - EDIT AS NEEDED
+# VERSION PINNING POLICY
 # ==============================================================================
-# The versions below are examples. Replace with specific versions for your project.
-#
-# To list available versions:
-#   sdk list java
-#   sdk list maven
+# Versions are explicitly pinned for reproducibility.
+# Update cadence: review quarterly or when a CVE requires immediate action.
+# To list available versions: sdk list java | sdk list maven | sdk list gradle
 #
 # Java version format: MAJOR.MINOR.PATCH-VENDOR
-#   Examples: 8.0.432-tem, 11.0.25-tem, 17.0.9-tem, 21.0.1-tem
-#   Vendors: tem (Temurin), amzn (Amazon Corretto), zulu, etc
+#   Vendors: tem (Temurin), amzn (Amazon Corretto), zulu, crac-zulu (CRaC-enabled)
 # ==============================================================================
 RUN bash -c "source ${SDKMAN_DIR}/bin/sdkman-init.sh \
              && sdk install java 25.0.2.crac-zulu \

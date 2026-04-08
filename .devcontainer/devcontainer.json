@@ -383,6 +383,10 @@
     "9009": {
       "label": "Java Debug Port",
       "onAutoForward": "silent"
+    },
+    "1521": {
+      "label": "Oracle DB",
+      "onAutoForward": "silent"
     }
   },
 
