@@ -99,8 +99,29 @@ fi
 # npm install -g typescript ts-node eslint
 
 # ==============================================================================
+# 4. PAYARA INSTALLATION (opt-in)
+# ==============================================================================
+log_section "4. Payara setup"
+
+PAYARA_ZIP="/tmp/tools/payara5.zip"
+PAYARA_INSTALL_DIR="$HOME/Dev/tools/payara"
+
+if [ "${INSTALL_PAYARA:-false}" = "true" ]; then
+  if [ -f "$PAYARA_ZIP" ]; then
+    mkdir -p "$PAYARA_INSTALL_DIR"
+    unzip -q "$PAYARA_ZIP" -d "$PAYARA_INSTALL_DIR"
+    log_info "Payara installed at $PAYARA_INSTALL_DIR"
+  else
+    log_warning "INSTALL_PAYARA=true but $PAYARA_ZIP not found — place payara5.zip in install/tools/ and rebuild"
+  fi
+else
+  log_info "Skipping Payara installation (set INSTALL_PAYARA=true to enable)"
+fi
+
+# ==============================================================================
 log_section "Custom initialization completed"
 # ==============================================================================
-log_info "To install Node.js or Python during post-create:
-   1. Set INSTALL_NODE_LTS=true and/or INSTALL_PYTHON_VERSION in devcontainer env
-   2. Rebuild the container"
+log_info "To install runtimes during post-create, set env vars and rebuild:
+   - Node.js LTS:  INSTALL_NODE_LTS=true
+   - Python:       INSTALL_PYTHON_VERSION=3.12.14
+   - Payara:       INSTALL_PAYARA=true (requires payara5.zip in install/tools/)"
