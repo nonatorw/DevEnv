@@ -52,8 +52,11 @@ log_section "Starting DevEnv post-create setup"
 log_section "1. Verifying installed tools"
 
 # Load SDKMan (non-critical if missing — warn and continue)
+# set +u: SDKMan init script references unbound variables internally; -u would abort the source
 if [ -s "$SDKMAN_DIR/bin/sdkman-init.sh" ]; then
+    set +u
     source "$SDKMAN_DIR/bin/sdkman-init.sh"
+    set -u
 else
     log_warning "SDKMan init script not found. Skipping SDK tool verification."
 fi
