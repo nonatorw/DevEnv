@@ -16,11 +16,11 @@ set -euo pipefail
 # HELPER FUNCTIONS
 # ==============================================================================
 log_info() {
-  echo -e "\n✅ $1\n"
+  echo -e "\n✅ $1"
 }
 
 log_warning() {
-  echo -e "\n⚠️  WARNING: $1\n"
+  echo -e "\n⚠️  WARNING: $1"
 }
 
 log_section() {

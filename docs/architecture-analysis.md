@@ -151,13 +151,13 @@ fi
 
 **Hierarquia de criticidade:**
 
-| Operação | Falha aborta setup? |
-|---|---|
-| SDKMan não encontrado | Não — aviso e continua |
-| Java/Maven não encontrado | Não — aviso e continua |
-| init-environment.sh falha | Não — aviso e continua |
-| Arquivos SSH ausentes | Não — mensagem informativa |
-| chezmoi falha (rede/auth) | Não — aviso e continua |
+| Operação                  | Falha aborta setup?         |
+|---------------------------|-----------------------------|
+| SDKMan não encontrado     | Não — aviso e continua      |
+| Java/Maven não encontrado | Não — aviso e continua      |
+| init-environment.sh falha | Não — aviso e continua      |
+| Arquivos SSH ausentes     | Não — mensagem informativa  |
+| chezmoi falha (rede/auth) | Não — aviso e continua      |
 
 Somente erros inesperados (trap ERR) abortam com indicação da linha exata.
 
@@ -217,19 +217,19 @@ O projeto oferece suporte explícito a Podman rootless via `--userns=keep-id`, q
 
 **Estrutura em 10 etapas numeradas**, com separação clara de responsabilidades:
 
-| Step | Responsabilidade | Padrão |
-|---|---|---|
-| 1  | APT + localização | Dependências do sistema, cache limpo ao final |
-| 2 | Criação de usuário | Non-root com sudo; `\|\| true` para idempotência |
-| 3 (comentado) | 1Password CLI | Feature opcional desabilitada por padrão |
-| 3 | Estrutura de diretórios | Criação apenas dos pais; instaladores criam subdiretórios |
-| 4 | Fontes Meslo | COPY + unzip + fc-cache; arquivo provido pelo usuário |
-| 5 | SDK Managers | SDKMan, PyEnv, NVM, Poetry, chezmoi instalados por scripts oficiais |
-| 6 | Java/Maven/Gradle | Versões explícitas via SDKMan; comentário indica que são "mocked" |
-| 7 | Oh-My-Zsh + p10k + plugins | `--depth=1` em todos os clones (imagem menor) |
-| 8 | Scripts customizados | COPY + chmod; apenas init-environment.sh |
-| 9 | Preparação final | Workdir, SHELL env |
-| 10 | Permissões JetBrains | Retorna a root para criar `/.jbdevcontainer`; volta para usuário |
+| Step          | Responsabilidade            | Padrão                                                                  |
+|---------------|-----------------------------|-------------------------------------------------------------------------|
+| 1             | APT + localização           | Dependências do sistema, cache limpo ao final                           |
+| 2             | Criação de usuário          | Non-root com sudo; `\|\| true` para idempotência                        |
+| 3 (comentado) | 1Password CLI               | Feature opcional desabilitada por padrão                                |
+| 3             | Estrutura de diretórios     | Criação apenas dos pais; instaladores criam subdiretórios               |
+| 4             | Fontes Meslo                | COPY + unzip + fc-cache; arquivo provido pelo usuário                   |
+| 5             | SDK Managers                | SDKMan, PyEnv, NVM, Poetry, chezmoi instalados por scripts oficiais     |
+| 6             | Java/Maven/Gradle           | Versões explícitas via SDKMan; comentário indica que são "mocked"       |
+| 7             | Oh-My-Zsh + p10k + plugins  | `--depth=1` em todos os clones (imagem menor)                           |
+| 8             | Scripts customizados        | COPY + chmod; apenas init-environment.sh                                |
+| 9             | Preparação final            | Workdir, SHELL env                                                      |
+| 10            | Permissões JetBrains        | Retorna a root para criar `/.jbdevcontainer`; volta para usuário        |
 
 **Padrão de limpeza de cache APT:**
 
@@ -258,16 +258,16 @@ Arquivo de 408 linhas que centraliza toda a configuração do ambiente de desenv
 
 **Extensões VS Code (57 instaladas):**
 
-| Categoria | Extensões |
-|---|---|
-| Java | `redhat.java`, `vscjava.vscode-java-pack`, `vscjava.vscode-maven`, `vscjava.vscode-gradle`, `vscjava.vscode-lombok`, Spring Boot pack |
-| Python | `ms-python.python`, `ms-python.vscode-pylance`, `ms-python.black-formatter`, `ms-python.isort`, Jupyter |
-| Node.js / Web | Angular, REST client, OpenAPI |
-| DevOps | Docker, Kubernetes, Terraform, Ansible, GitHub Actions |
-| Qualidade | SonarLint, Checkstyle, `fabric8-analytics` |
-| AI | Claude Code, GitHub Copilot, Gemini |
-| Banco de dados | Oracle SQL Developer |
-| Produtividade | GitLens, EditorConfig, Prettier, MarkdownLint |
+| Categoria       | Extensões                                                                                                                             |
+|-----------------|---------------------------------------------------------------------------------------------------------------------------------------|
+| Java            | `redhat.java`, `vscjava.vscode-java-pack`, `vscjava.vscode-maven`, `vscjava.vscode-gradle`, `vscjava.vscode-lombok`, Spring Boot pack |
+| Python          | `ms-python.python`, `ms-python.vscode-pylance`, `ms-python.black-formatter`, `ms-python.isort`, Jupyter                               |
+| Node.js / Web   | Angular, REST client, OpenAPI                                                                                                         |
+| DevOps          | Docker, Kubernetes, Terraform, Ansible, GitHub Actions                                                                                |
+| Qualidade       | SonarLint, Checkstyle, `fabric8-analytics`                                                                                            |
+| AI              | Claude Code, GitHub Copilot, Gemini                                                                                                   |
+| Banco de dados  | Oracle SQL Developer                                                                                                                  |
+| Produtividade   | GitLens, EditorConfig, Prettier, MarkdownLint                                                                                         |
 
 **Configurações de editor padronizadas:**
 
@@ -278,12 +278,12 @@ Arquivo de 408 linhas que centraliza toda a configuração do ambiente de desenv
 
 **Configurações IntelliJ:**
 
-| Setting | Valor | Motivo |
-|---|---|---|
-| `builtInServerPort` | 63236 | Porta fixa para Remote Dev |
-| `use_proxy_pac` | true | Ambientes corporativos com proxy |
-| `show_changes_from_parents` | true | VCS log mais informativo |
-| `patch_storage_location` | `C:/Dev/repos` | Caminho no host Windows |
+| Setting                     | Valor          | Motivo                           |
+|-----------------------------|----------------|----------------------------------|
+| `builtInServerPort`         | 63236          | Porta fixa para Remote Dev       |
+| `use_proxy_pac`             | true           | Ambientes corporativos com proxy |
+| `show_changes_from_parents` | true           | VCS log mais informativo         |
+| `patch_storage_location`    | `C:/Dev/repos` | Caminho no host Windows          |
 
 ---
 
@@ -333,18 +333,18 @@ Dupla verificação: primeiro carrega o script (se existir), depois verifica se 
 
 ## 5. Pontos Fortes
 
-| # | Ponto Forte | Impacto |
-|---|---|---|
-| 1 | **Separação de fases** (build / post-create / runtime) | Rebuilds parciais sem perda de estado |
-| 2 | **Volume nomeado para ~/Dev** | SDKs e projetos sobrevivem a rebuilds |
-| 3 | **Dotfiles externos via chezmoi** | Repositório DevEnv agnóstico a preferências pessoais |
-| 4 | **Feature flags para runtimes** | Node.js e Python são opt-in; base idêntica para todos |
-| 5 | **Degradação graciosa no post-create** | Container funcional mesmo sem rede ou SSH |
-| 6 | **Dual IDE support** (VS Code + IntelliJ) | Flexibilidade de escolha sem reconfiguração |
-| 7 | **Suporte a Podman rootless** | Viabilidade em ambientes corporativos Linux |
-| 8 | **Versões explicitamente pinadas** (Java, Maven, Gradle) | Builds reproduzíveis ao longo do tempo |
-| 9 | **`--depth=1` em todos os git clone** | Imagem mais compacta (sem histórico desnecessário) |
-| 10 | **Build args parametrizados** (USERNAME, UID, GID) | Portabilidade entre usuários e hosts |
+| #   | Ponto Forte                                               | Impacto                                               |
+|-----|-----------------------------------------------------------|-------------------------------------------------------|
+| 1   | **Separação de fases** (build / post-create / runtime)    | Rebuilds parciais sem perda de estado                 |
+| 2   | **Volume nomeado para ~/Dev**                             | SDKs e projetos sobrevivem a rebuilds                 |
+| 3   | **Dotfiles externos via chezmoi**                         | Repositório DevEnv agnóstico a preferências pessoais  |
+| 4   | **Feature flags para runtimes**                           | Node.js e Python são opt-in; base idêntica para todos |
+| 5   | **Degradação graciosa no post-create**                    | Container funcional mesmo sem rede ou SSH             |
+| 6   | **Dual IDE support** (VS Code + IntelliJ)                 | Flexibilidade de escolha sem reconfiguração           |
+| 7   | **Suporte a Podman rootless**                             | Viabilidade em ambientes corporativos Linux           |
+| 8   | **Versões explicitamente pinadas** (Java, Maven, Gradle)  | Builds reproduzíveis ao longo do tempo                |
+| 9   | **`--depth=1` em todos os git clone**                     | Imagem mais compacta (sem histórico desnecessário)    |
+| 10  | **Build args parametrizados** (USERNAME, UID, GID)        | Portabilidade entre usuários e hosts                  |
 
 ---
 
@@ -477,15 +477,15 @@ O `README.md` lista arquivos que foram deletados do projeto (`.zshrc`, `.p10k.zs
 
 ## 8. Resumo da Maturidade Arquitetural
 
-| Dimensão | Avaliação | Observação |
-|---|---|---|
-| Separação de responsabilidades | **Boa** | Fases de build, post-create e runtime bem definidas |
-| Reprodutibilidade | **Boa** | Versões pinadas; volumes preservam estado |
-| Segurança | **Adequada** | `--privileged` é amplo; non-root user compensa parcialmente |
-| Portabilidade | **Boa** | Suporta Docker e Podman; build args para usuário |
-| Manutenibilidade | **Média** | URLs e caminhos hardcoded reduzem flexibilidade |
-| Documentação | **Em progresso** | README desatualizado; decisões arquiteturais não documentadas |
-| Testabilidade | **Não endereçada** | Sem testes de smoke, validação de image ou CI/CD pipeline |
+| Dimensão                        | Avaliação           | Observação                                                    |
+|---------------------------------|---------------------|---------------------------------------------------------------|
+| Separação de responsabilidades  | **Boa**             | Fases de build, post-create e runtime bem definidas           |
+| Reprodutibilidade               | **Boa**             | Versões pinadas; volumes preservam estado                     |
+| Segurança                       | **Adequada**        | `--privileged` é amplo; non-root user compensa parcialmente   |
+| Portabilidade                   | **Boa**             | Suporta Docker e Podman; build args para usuário              |
+| Manutenibilidade                | **Média**           | URLs e caminhos hardcoded reduzem flexibilidade               |
+| Documentação                    | **Em progresso**    | README desatualizado; decisões arquiteturais não documentadas |
+| Testabilidade                   | **Não endereçada**  | Sem testes de smoke, validação de image ou CI/CD pipeline     |
 
 ---
 
