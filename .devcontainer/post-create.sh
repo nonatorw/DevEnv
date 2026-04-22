@@ -61,20 +61,6 @@ else
     log_warning "SDKMan init script not found. Skipping SDK tool verification."
 fi
 
-# Verify Java
-if command -v java &> /dev/null; then
-    log_info "Java: $(java -version 2>&1 | head -n 1)"
-else
-    log_warning "Java not found. Check the Dockerfile."
-fi
-
-# Verify Maven
-if command -v mvn &> /dev/null; then
-    log_info "Maven: $(mvn -version 2>&1 | head -n 1)"
-else
-    log_warning "Maven not found. Check the Dockerfile."
-fi
-
 # Verify NVM
 if [ -s "$NVM_DIR/nvm.sh" ]; then
     log_info "NVM installed"
@@ -116,7 +102,7 @@ log_section "2. Custom scripts"
 if [ -f "$HOME/.local/bin/init-environment.sh" ]; then
     log_info "Executing init-environment.sh..."
     if ! bash "$HOME/.local/bin/init-environment.sh"; then
-        log_warning "init-environment.sh failed. Continuing container setup."
+        log_warning "init-environment.sh failed. Continuing container setup. See detailed log: $HOME/.cache/devenv/init-environment.log"
     fi
 else
     log_info "No init-environment.sh found — skipping."
@@ -166,7 +152,7 @@ cat > "$HOME/.welcome" << 'EOF'
 ╔══════════════════════════════════════════════════════════════╗
 ║                                                              ║
 ║                DevEnv Development Environment                ║
-║                                                              ║
+║         --------------------------------------------         ║
 ║         Containerized development environment ready!         ║
 ║                                                              ║
 ╚══════════════════════════════════════════════════════════════╝
@@ -183,19 +169,74 @@ if [ -f "$HOME/.zshrc" ] && ! grep -q "cat ~/.welcome" "$HOME/.zshrc"; then
 fi
 
 # ==============================================================================
+# 6. RUNTIME VERIFICATION
+# ==============================================================================
+log_section "6. Verifying installed runtimes"
+
+# Load SDKMan to make java/mvn/gradle available
+if [ -s "$SDKMAN_DIR/bin/sdkman-init.sh" ]; then
+    set +u
+    source "$SDKMAN_DIR/bin/sdkman-init.sh"
+    set -u
+fi
+
+# Load NVM to make node available (NVM is incompatible with nounset)
+if [ -s "$NVM_DIR/nvm.sh" ]; then
+    set +u
+    . "$NVM_DIR/nvm.sh"
+    set -u
+fi
+
+if command -v java &> /dev/null; then
+    log_info "Java: $(java -version 2>&1 | head -n 1)"
+else
+    log_warning "Java not found. Check init-environment.sh output above."
+fi
+
+if command -v mvn &> /dev/null; then
+    log_info "Maven: $(mvn -version 2>&1 | head -n 1)"
+else
+    log_warning "Maven not found. Check init-environment.sh output above."
+fi
+
+if command -v gradle &> /dev/null; then
+    log_info "Gradle: $(gradle --version 2>&1 | grep '^Gradle')"
+else
+    log_warning "Gradle not found. Check init-environment.sh output above."
+fi
+
+if command -v python3 &> /dev/null && command -v pyenv &> /dev/null \
+   && [ "$(pyenv version-name 2>/dev/null)" != "system" ]; then
+    log_info "Python: $(python3 --version)"
+else
+    log_warning "No PyEnv-managed Python active. Check init-environment.sh output above."
+fi
+
+if command -v node &> /dev/null; then
+    log_info "Node.js: $(node --version)"
+else
+    log_warning "Node.js not found. Check init-environment.sh output above."
+fi
+
+# ==============================================================================
 log_section "Setup complete"
 # ==============================================================================
 echo "ℹ️  Installed in Dockerfile:"
-echo "   ✅ Java 25 + Maven + Gradle  (SDKMan)"
+echo "   ✅ SDKMan                     (Java SDK manager)"
 echo "   ✅ NVM                        (Node.js manager)"
 echo "   ✅ PyEnv + Poetry             (Python managers)"
 echo "   ✅ chezmoi"
 echo "   ✅ Oh-My-Zsh + Powerlevel10k + plugins"
+echo ""
+echo "ℹ️  Installed via init-environment.sh:"
+echo "   ✅ Java + Maven + Gradle      (versions from JAVA_VERSION / MAVEN_VERSION / GRADLE_VERSION)"
+echo "   ✅ Python                     (version from INSTALL_PYTHON_VERSION)"
+echo "   ✅ Node.js                    (version from INSTALL_NODE_LTS / INSTALL_NODE_VERSION)"
 echo ""
 echo "ℹ️  Applied via chezmoi:"
 echo "   ✅ .zshrc, .p10k.zsh, .gitconfig"
 echo "   ✅ ~/.local/bin/aliases.sh, functions.sh, dev_configs.sh"
 echo "   ✅ ~/.m2/settings.xml"
 echo ""
-echo "📝 Node.js / Python: configure via install/script-files/init-environment.sh"
+echo "📝 To change runtime versions, update remoteEnv in devcontainer.json and rebuild."
 echo ""

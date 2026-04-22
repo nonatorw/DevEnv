@@ -62,16 +62,16 @@ RUN apt-get update                                                         && \
     sudo                                                                      \
     tk-dev                                                                    \
     tree                                                                      \
-    unzip                                                                       \
-    vim \
-    wget \
-    xz-utils \
-    zip \
-    zlib1g-dev \
-    zsh \
-    zsh-doc && \
-    apt-get clean && \
-    apt-get autoremove -y && \
+    unzip                                                                     \
+    vim                                                                       \
+    wget                                                                      \
+    xz-utils                                                                  \
+    zip                                                                       \
+    zlib1g-dev                                                                \
+    zsh                                                                       \
+    zsh-doc                                                                && \
+    apt-get clean                                                          && \
+    apt-get autoremove -y                                                  && \
     rm -rf /var/lib/apt/lists/*
 
 # Generate locales to avoid encoding problems
@@ -94,18 +94,6 @@ RUN useradd --uid $USER_UID --gid $USER_GID -m -s /bin/zsh $USERNAME || true
 RUN echo "$USERNAME ALL=(root) NOPASSWD:ALL" > /etc/sudoers.d/$USERNAME &&    \
     chmod 0440 /etc/sudoers.d/$USERNAME &&                                    \
     usermod -aG sudo $USERNAME || true
-
-# ==============================================================================
-# OPTIONAL: 1Password CLI — uncomment the block below to install
-# ==============================================================================
-#RUN curl -sS https://downloads.1password.com/linux/keys/1password.asc | \
-#    gpg --dearmor --output /usr/share/keyrings/1password-archive-keyring.gpg && \
-#    echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/1password-archive-keyring.gpg] https://downloads.1password.com/linux/debian/$(dpkg --print-architecture) stable main" \
-#    | tee /etc/apt/sources.list.d/1password.list && \
-#    apt-get update && \
-#    apt-get install -y 1password-cli && \
-#    apt-get clean && \
-#    rm -rf /var/lib/apt/lists/*
 
 # ==============================================================================
 # STEP 3: Project Directory Structure
@@ -159,6 +147,15 @@ RUN GIT_CONFIG_NOSYSTEM=1 HOME=/tmp                                           \
     src/configure                                                          && \
     make -C src 2>/dev/null
 
+# Install PyEnv plugins — same GIT_CONFIG_NOSYSTEM=1 HOME=/tmp pattern used for pyenv itself
+RUN GIT_CONFIG_NOSYSTEM=1 HOME=/tmp                                           \
+    git clone --depth=1 https://github.com/pyenv/pyenv-doctor.git             \
+    ${PYENV_ROOT}/plugins/pyenv-doctor
+
+RUN GIT_CONFIG_NOSYSTEM=1 HOME=/tmp                                           \
+    git clone --depth=1 https://github.com/pyenv/pyenv-update.git             \
+    ${PYENV_ROOT}/plugins/pyenv-update
+
 # Install NVM (Node Version Manager)
 # NOTE: Specific Node.js versions must be installed via scripts
 RUN curl -sL \
@@ -180,54 +177,34 @@ RUN curl -sSL "https://install.python-poetry.org" \
 RUN curl -fsLS https://get.chezmoi.io | sh -s -- -b ${HOME}/.local/bin
 
 # ==============================================================================
-# STEP 6: Install Java and Maven versions via SDKMan
-# ==============================================================================
-# VERSION PINNING POLICY
-# ==============================================================================
-# Versions are explicitly pinned for reproducibility.
-# Update cadence: review quarterly or when a CVE requires immediate action.
-# To list available versions: sdk list java | sdk list maven | sdk list gradle
-#
-# Java version format: MAJOR.MINOR.PATCH-VENDOR
-#   Vendors: tem (Temurin), amzn (Amazon Corretto), zulu, crac-zulu (CRaC-enabled)
-# ==============================================================================
-RUN bash -c "source ${SDKMAN_DIR}/bin/sdkman-init.sh \
-             && sdk install java 25.0.2.crac-zulu \
-             && sdk default java 25.0.2.crac-zulu \
-             && sdk install maven 3.9.14 \
-             && sdk default maven 3.9.14 \
-             && sdk install gradle 9.4.1 \
-             && sdk default gradle 9.4.1"
-
-# ==============================================================================
-# STEP 7: Oh-My-Zsh, Powerlevel10k and ZSH Plugins
+# STEP 6: Oh-My-Zsh, Powerlevel10k and ZSH Plugins
 # ==============================================================================
 # Install Oh-My-Zsh (unattended: no shell change, no interactive prompts)
 RUN sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
 
 # Install Powerlevel10k theme
-RUN git clone --depth=1 https://github.com/romkatv/powerlevel10k.git \
+RUN git clone --depth=1 https://github.com/romkatv/powerlevel10k.git              \
     ${HOME}/.oh-my-zsh/custom/themes/powerlevel10k
 
 # Install external ZSH plugins
-RUN git clone --depth=1 https://github.com/zsh-users/zsh-autosuggestions \
-        ${HOME}/.oh-my-zsh/custom/plugins/zsh-autosuggestions && \
-    git clone --depth=1 https://github.com/zsh-users/zsh-syntax-highlighting \
-        ${HOME}/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting && \
+RUN git clone --depth=1 https://github.com/zsh-users/zsh-autosuggestions          \
+        ${HOME}/.oh-my-zsh/custom/plugins/zsh-autosuggestions                  && \
+    git clone --depth=1 https://github.com/zsh-users/zsh-syntax-highlighting      \
+        ${HOME}/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting              && \
     git clone --depth=1 https://github.com/zsh-users/zsh-history-substring-search \
-        ${HOME}/.oh-my-zsh/custom/plugins/zsh-history-substring-search && \
-    git clone --depth=1 https://github.com/zsh-users/zsh-completions \
-        ${HOME}/.oh-my-zsh/custom/plugins/zsh-completions && \
-    git clone --depth=1 https://github.com/fdellwing/zsh-bat \
-        ${HOME}/.oh-my-zsh/custom/plugins/zsh-bat && \
-    git clone --depth=1 https://github.com/agkozak/zsh-z \
+        ${HOME}/.oh-my-zsh/custom/plugins/zsh-history-substring-search         && \
+    git clone --depth=1 https://github.com/zsh-users/zsh-completions              \
+        ${HOME}/.oh-my-zsh/custom/plugins/zsh-completions                      && \
+    git clone --depth=1 https://github.com/fdellwing/zsh-bat                      \
+        ${HOME}/.oh-my-zsh/custom/plugins/zsh-bat                              && \
+    git clone --depth=1 https://github.com/agkozak/zsh-z                          \
         ${HOME}/.oh-my-zsh/custom/plugins/zsh-z
 
 # ==============================================================================
 # STEP 8: Custom Scripts
 # ==============================================================================
-COPY --chown=${USERNAME}:${USERNAME} \
-     install/script-files/init-environment.sh \
+COPY --chown=${USERNAME}:${USERNAME}                                           \
+     install/script-files/init-environment.sh                                  \
      ${HOME}/.local/bin/
 
 RUN chmod +x ${HOME}/.local/bin/init-environment.sh
@@ -240,18 +217,6 @@ WORKDIR $HOME
 
 # Set ZSH as default shell
 ENV SHELL=/bin/zsh
-
-# ==============================================================================
-# STEP 10: Permissions Configuration for JetBrains Tools
-# ==============================================================================
-USER root
-
-# Create directory and adjust permissions for IntelliJ IDEA
-RUN mkdir -p /.jbdevcontainer/JetBrains/RemoteDev/remote-dev-worker && \
-    chown -R $USERNAME:$USERNAME /.jbdevcontainer && \
-    chmod -R 755 /.jbdevcontainer
-
-USER $USERNAME
 
 # ==============================================================================
 # DEFAULT COMMAND

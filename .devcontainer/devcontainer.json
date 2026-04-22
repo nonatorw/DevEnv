@@ -67,29 +67,6 @@
   // IDE CUSTOMIZATIONS
   // ==============================================================================
   "customizations": {
-    // IntelliJ IDEA specific settings
-    "jetbrains": {
-      "backend": "IntelliJ",
-
-      "settings": {
-        "com.intellij:app:BuiltInServerOptions.builtInServerPort": 63236,
-        "com.intellij:app:DateTimeFormatter.dateFormatPattern": "dd MM yyyy",
-        "com.intellij:app:DateTimeFormatter.overrideSystemDateFormat": true,
-        "com.intellij:app:DateTimeFormatter.prettyFormattingAllowed": false,
-        "com.intellij:app:HttpConfigurable.use_proxy_pac": true,
-        "com.intellij:app:Vcs-Log-App-Settings.show_changes_from_parents": true,
-        "com.intellij:app:VcsApplicationSettings.patch_storage_location": "C:/Dev/repos",
-        "com.intellij:app:XmlEditorOptions.showCssInlineColorPreview": true,
-      },
-
-      "plugins": [
-
-        // Useful Java plugin IDs
-        // "com.intellij.java" comes by default
-      ]
-    },
-
-    // VS Code settings (if used)
     "vscode": {
       "extensions": [
         "42crunch.vscode-openapi",
@@ -395,9 +372,27 @@
   // ==============================================================================
   // Container environment variables
   "remoteEnv": {
-    "JAVA_HOME": "${containerEnv:HOME}/Dev/tools/java/sdkman/candidates/java/current",
-    "MAVEN_HOME": "${containerEnv:HOME}/Dev/tools/java/sdkman/candidates/maven/current",
+    // Java stack versions — installed via SDKMan in init-environment.sh
+    // Update cadence: review quarterly or when a CVE requires immediate action.
+    // To list available versions: sdk list java | sdk list maven | sdk list gradle
+    // Java version format: MAJOR.MINOR.PATCH-VENDOR
+    //   Vendors: tem (Temurin), amzn (Amazon Corretto), zulu, crac-zulu (CRaC-enabled)
+    "JAVA_VERSION":   "25.0.2.crac-zulu",
+    "MAVEN_VERSION":  "3.9.14",
+    "GRADLE_VERSION": "9.4.1",
+
+    // Java tool paths — used by VS Code Java extension and shell PATH
+    "JAVA_HOME":   "${containerEnv:HOME}/Dev/tools/java/sdkman/candidates/java/current",
+    "MAVEN_HOME":  "${containerEnv:HOME}/Dev/tools/java/sdkman/candidates/maven/current",
     "GRADLE_HOME": "${containerEnv:HOME}/Dev/tools/java/sdkman/candidates/gradle/current",
+
+    // Python version — installed via PyEnv in init-environment.sh
+    "INSTALL_PYTHON_VERSION": "3.13.3",
+
+    // Node.js — set INSTALL_NODE_LTS=true for latest LTS, a codename (e.g. "iron") for a
+    // specific LTS, or leave unset and use INSTALL_NODE_VERSION for an exact version.
+    "INSTALL_NODE_LTS": "true",
+
     // URL of the chezmoi dotfiles repository — override to use a different dotfiles repo
     "CHEZMOI_REPO": "https://github.com/nonatorw/chezmoi-dotfiles"
   },

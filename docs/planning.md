@@ -1,6 +1,6 @@
 # Planning — DevEnv
 
-> Updated: 2026-04-07
+> Updated: 2026-04-22
 > Active branch: `feature/MAPP-DevContainer`
 
 ---
@@ -46,18 +46,6 @@ The project is in active refinement. The core structure is implemented and funct
 
 ---
 
-## Work in Progress (current branch)
-
-Changes started but not yet committed:
-
-- [ ] Finalize adjustments to `Dockerfile`
-- [ ] Finalize adjustments to `devcontainer.json`
-- [ ] Finalize adjustments to `post-create.sh`
-- [ ] Finalize adjustments to `init-environment.sh`
-- [ ] Update `README.md` to reflect current project state
-
----
-
 ## Backlog
 
 ### P1 — Fix Now
@@ -99,12 +87,21 @@ Changes started but not yet committed:
 
 ### P4 — Backlog
 
-| ID    | Criticity | File                | Description                                                                                                                                                                         | Status    |
-| ----- | --------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| DT-01 | **C1**    | `devcontainer.json` | `--privileged` without capability restrictions — cancelled: `docker-in-docker` requires `--privileged`; `SYS_ADMIN` alone insufficient (dind also needs `NET_ADMIN`, `MKNOD`, etc.) | Cancelled |
-| DT-03 | **C4**    | `.editorconfig`     | `end_of_line = crlf` as default may produce spurious diffs when editing files inside the Linux container                                                                            | Done      |
-| —     | —         | `.github/`          | No CI/CD pipeline — add a GitHub Actions workflow to validate `docker build` on push                                                                                                | Done      |
-| —     | —         | `install/tools/`    | Payara has no install logic — add `INSTALL_PAYARA=true` opt-in flag to `init-environment.sh` following the existing pattern                                                         | Done      |
+| ID    | Criticity | File                                                       | Description                                                                                                                                                                         | Status    |
+| ----- | --------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| DT-01 | **C1**    | `devcontainer.json`                                        | `--privileged` without capability restrictions — cancelled: `docker-in-docker` requires `--privileged`; `SYS_ADMIN` alone insufficient (dind also needs `NET_ADMIN`, `MKNOD`, etc.) | Cancelled |
+| DT-03 | **C4**    | `.editorconfig`                                            | `end_of_line = crlf` as default may produce spurious diffs when editing files inside the Linux container                                                                            | Done      |
+| —     | —         | `.github/`                                                 | No CI/CD pipeline — add a GitHub Actions workflow to validate `docker build` on push                                                                                                | Done      |
+| —     | —         | `install/tools/`                                           | Payara has no install logic — add `INSTALL_PAYARA=true` opt-in flag to `init-environment.sh` following the existing pattern                                                         | Done      |
+| DT-26 | **C2**    | `Dockerfile`                                               | Add pyenv-doctor and pyenv-update plugins to pyenv installation (Step 5)                                                                                                            | Done      |
+| DT-27 | **C2**    | `devcontainer.json`                                        | Remove JetBrains/IntelliJ block from `customizations` — project is VS Code only                                                                                                     | Done      |
+| DT-28 | **C2**    | `Dockerfile`                                               | Remove Step 10 (JetBrains `/.jbdevcontainer` directory) — no longer needed                                                                                                          | Done      |
+| DT-29 | **C1**    | `Dockerfile` / `init-environment.sh` / `devcontainer.json` | Move Java/Maven/Gradle installation from Dockerfile (build time) to `init-environment.sh` (post-create); declare versions in `remoteEnv`                                            | Done      |
+| DT-30 | **C2**    | `devcontainer.json`                                        | Declare `INSTALL_PYTHON_VERSION` in `remoteEnv` — eliminates need to set env var manually before each rebuild                                                                       | Done      |
+| DT-31 | **C2**    | `init-environment.sh`                                      | Extend Node.js logic to support: `INSTALL_NODE_LTS=true` (latest LTS), `INSTALL_NODE_LTS=<codename>` (specific LTS), or `INSTALL_NODE_VERSION=<version>` (exact version)            | Done      |
+| DT-32 | **C2**    | `post-create.sh`                                           | Remove Java/Maven checks from section 1 (not installed by Dockerfile); add section 6 to verify all runtimes after `init-environment.sh` runs                                        | Done      |
+| DT-33 | **C0**    | `Dockerfile`                                               | Fix stale `pyenv-update` plugin repository URL that breaks anonymous devcontainer builds under Podman/Docker                                                                        | Done      |
+| DT-34 | **C1**    | `init-environment.sh`                                      | Improve runtime installation diagnostics: persist detailed logs, surface failed command/exit code, and continue remaining installs instead of aborting on first failure             | Done      |
 
 ---
 

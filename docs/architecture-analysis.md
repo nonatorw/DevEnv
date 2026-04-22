@@ -10,14 +10,14 @@ O DevEnv é um **ambiente de desenvolvimento containerizado** baseado na especif
 
 ### Diagrama de camadas
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────┐
 │                         HOST MACHINE                            │
 │                  (Windows / macOS / Linux)                      │
 │                                                                 │
 │  ┌──────────────────────────────────────────────────────────┐   │
-│  │               IDE (VS Code / IntelliJ IDEA)              │   │
-│  │         Dev Container Extension / JetBrains Gateway      │   │
+│  │                        IDE (VS Code)                     │   │
+│  │                  Dev Container Extension                 │   │
 │  └──────────────────────────┬───────────────────────────────┘   │
 │                             │ Dev Container spec                │
 │  ┌──────────────────────────▼───────────────────────────────┐   │
@@ -57,21 +57,19 @@ O DevEnv é um **ambiente de desenvolvimento containerizado** baseado na especif
 
 O projeto divide a inicialização do ambiente em **três fases distintas**, cada uma com propósito e escopo bem definidos:
 
-```
+```text
 BUILD TIME                  POST-CREATE TIME             RUNTIME (on-demand)
 ──────────────              ────────────────────         ───────────────────
 Dockerfile                  post-create.sh               init-environment.sh
                                                           (chamado por post-create)
 
-- Pacotes APT               - Verificação de ferramentas  - Instala versão Node.js
-- Usuário e sudo            - Execução de init-env.sh     - Instala versão Python
-- Estrutura de diretórios   - Cópia de arquivos SSH       - Atualiza pip
-- SDKMan + Java + Maven     - Aplicação de dotfiles       - (extensível)
-- PyEnv, NVM, Poetry          via chezmoi
-- chezmoi                   - Mensagem de boas-vindas
-- Oh-My-Zsh + p10k
-- Plugins Zsh
-- Permissões JetBrains
+- Pacotes APT               - Verificação de managers    - Instala Java + Maven + Gradle
+- Usuário e sudo            - Execução de init-env.sh    - Instala versão Node.js
+- Estrutura de diretórios   - Cópia de arquivos SSH      - Instala versão Python
+- SDKMan, PyEnv, NVM        - Aplicação de dotfiles      - Atualiza pip
+- Poetry, chezmoi             via chezmoi                - Instala Payara (opt-in)
+- Oh-My-Zsh + p10k          - Verificação de runtimes
+- Plugins Zsh               - Mensagem de boas-vindas
 ```
 
 **Consequência arquitetural:** O rebuild da imagem (Dockerfile) não destrói configurações pessoais, pois dotfiles e versões de runtime vivem fora da imagem — na camada de pós-criação e no volume nomeado.
@@ -82,7 +80,7 @@ Dockerfile                  post-create.sh               init-environment.sh
 
 ### 3.1 Persistência por Volume Nomeado
 
-```
+```text
 devcontainer.json:
   "source=DevEnv-dev-home, target=/home/ubuntu/Dev, type=volume"
 ```
@@ -99,7 +97,7 @@ Todo o diretório `~/Dev` é um volume Docker nomeado. Isso significa que:
 
 ### 3.2 Bind Mounts Read-Only para Instalação
 
-```
+```text
 install/script-files  ──►  /tmp/script-files  (bind, readonly)
 install/ssh-files     ──►  /tmp/ssh-files     (bind, readonly)
 install/tools         ──►  /tmp/tools         (bind, readonly)
@@ -291,12 +289,13 @@ Arquivo de 408 linhas que centraliza toda a configuração do ambiente de desenv
 
 Script de 198 linhas com 5 seções explicitamente numeradas. Aplica o padrão **verificar → executar → reportar**:
 
-```
-1. Verificar ferramentas instaladas (SDKMan, Java, Maven, NVM, PyEnv, Poetry, 1Password, chezmoi)
-2. Executar scripts customizados (init-environment.sh)
+```text
+1. Verificar managers instalados (SDKMan, NVM, PyEnv, Poetry, chezmoi)
+2. Executar init-environment.sh (Java, Maven, Gradle, Python, Node.js)
 3. Configurar SSH (copiar arquivos, ajustar permissões)
 4. Aplicar dotfiles via chezmoi
 5. Configuração final (welcome message, .zshrc hook)
+6. Verificar runtimes instalados (Java, Maven, Gradle, Python, Node.js)
 ```
 
 **Gestão de permissões SSH:**
