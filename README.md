@@ -30,7 +30,7 @@ DevEnv is a containerized development environment designed to provide a consiste
 ## Prerequisites
 
 - [Docker](https://www.docker.com/) or [Podman](https://podman.io/) installed on your host machine.
-- [VS Code](https://code.visualstudio.com/) with the "Dev Containers" extension OR [IntelliJ IDEA](https://www.jetbrains.com/idea/).
+- [VS Code](https://code.visualstudio.com/) with the "Dev Containers" extension.
 
 > **Podman users:** `--userns=keep-id` is active in `devcontainer.json`. Remove it if using standard Docker.
 
